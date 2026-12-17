@@ -1,0 +1,59 @@
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking core
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+core.c function audit_warn
+[audit_warn.overflow.1] line 15 arithmetic overflow on signed + in i + 1: SUCCESS
+[audit_warn.pointer_dereference.1] line 16 dereference failure: pointer NULL in present[(signed long int)i]: SUCCESS
+[audit_warn.pointer_dereference.2] line 16 dereference failure: pointer invalid in present[(signed long int)i]: SUCCESS
+[audit_warn.pointer_dereference.3] line 16 dereference failure: deallocated dynamic object in present[(signed long int)i]: SUCCESS
+[audit_warn.pointer_dereference.4] line 16 dereference failure: dead object in present[(signed long int)i]: SUCCESS
+[audit_warn.pointer_dereference.5] line 16 dereference failure: pointer outside object bounds in present[(signed long int)i]: SUCCESS
+[audit_warn.pointer_dereference.6] line 16 dereference failure: invalid integer address in present[(signed long int)i]: SUCCESS
+
+core.c function exists_absent
+[exists_absent.overflow.1] line 23 arithmetic overflow on signed + in i + 1: SUCCESS
+[exists_absent.pointer_dereference.1] line 24 dereference failure: pointer NULL in present[(signed long int)i]: SUCCESS
+[exists_absent.pointer_dereference.2] line 24 dereference failure: pointer invalid in present[(signed long int)i]: SUCCESS
+[exists_absent.pointer_dereference.3] line 24 dereference failure: deallocated dynamic object in present[(signed long int)i]: SUCCESS
+[exists_absent.pointer_dereference.4] line 24 dereference failure: dead object in present[(signed long int)i]: SUCCESS
+[exists_absent.pointer_dereference.5] line 24 dereference failure: pointer outside object bounds in present[(signed long int)i]: SUCCESS
+[exists_absent.pointer_dereference.6] line 24 dereference failure: invalid integer address in present[(signed long int)i]: SUCCESS
+
+core.c function main
+[main.array_bounds.1] line 54 array 'present' lower bound in present[(signed long int)i]: SUCCESS
+[main.array_bounds.2] line 54 array 'present' upper bound in present[(signed long int)i]: SUCCESS
+[main.overflow.1] line 54 arithmetic overflow on signed + in i + 1: SUCCESS
+[main.assertion.1] line 55 warn iff absent citation: SUCCESS
+[main.array_bounds.3] line 59 array 'all_present' lower bound in all_present[(signed long int)i]: SUCCESS
+[main.array_bounds.4] line 59 array 'all_present' upper bound in all_present[(signed long int)i]: SUCCESS
+[main.overflow.2] line 59 arithmetic overflow on signed + in i + 1: SUCCESS
+[main.assertion.2] line 60 all present: no warning: SUCCESS
+[main.assertion.3] line 63 one absent: warning: SUCCESS
+[main.assertion.4] line 68 same_id reflexive: SUCCESS
+[main.assertion.5] line 69 same_id symmetric: SUCCESS
+[main.assertion.6] line 71 same_id transitive: SUCCESS
+[main.assertion.7] line 72 same_id iff equal: SUCCESS
+[main.assertion.8] line 79 equal pins resolve equally: SUCCESS
+[main.assertion.9] line 81 pin resolution functional: SUCCESS
+[main.assertion.10] line 90 published+compliant => DOI+ORCID+moderation, not retained: SUCCESS
+[main.assertion.11] line 94 compliant => manuscript not retained: SUCCESS
+[main.assertion.12] line 97 published without DOI not compliant: SUCCESS
+[main.assertion.13] line 105 standing => refutation procedure: SUCCESS
+[main.assertion.14] line 109 no refutation procedure => not standing: SUCCESS
+
+core.c function resolve_pin
+[resolve_pin.overflow.1] line 33 arithmetic overflow on signed * in pin * 7919: SUCCESS
+[resolve_pin.overflow.2] line 33 arithmetic overflow on signed + in pin * 7919 + 13: SUCCESS
+
+** 0 of 36 failed (1 iterations)
+VERIFICATION SUCCESSFUL

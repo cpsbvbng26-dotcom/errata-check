@@ -1,0 +1,19 @@
+[kernel] Parsing core.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function audit_warn
+[rte:annot] annotating function compliant
+[rte:annot] annotating function ledger_ok
+[rte:annot] annotating function ledger_rule
+[rte:annot] annotating function resolve_pin
+[rte:annot] annotating function resolve_pin_deterministic
+[rte:annot] annotating function same_id
+[rte:annot] annotating function same_id_equivalence
+[rte:annot] annotating function sophaxis_rule
+[wp] 49 goals scheduled
+[wp] [Unknown] typed_audit_warn_ensures (Qed 13ms) (CVC4)
+[wp] [Unknown] typed_audit_warn_loop_invariant_2_preserved (Qed 46ms) (CVC4)
+[wp] Proved goals:   47 / 49
+  Qed:            28
+  CVC4 1.8:       11
+  Z3 4.8.12:       8 (40ms-42ms-60ms)
+  Unknown:         2

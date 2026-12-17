@@ -1,0 +1,72 @@
+Phase 1 of 3: generation of data representation information ...
+Phase 2 of 3: generation of Global contracts ...
+Phase 3 of 3: flow analysis and proof ...
+ info: loop invariant initialization proved
+--> core.adb:10:13
+
+ info: loop invariant preservation proved
+--> core.adb:10:13
+
+ info: implicit aspect Always_Terminates on "Audit_Warn" has been proved, subprogram will terminate
+--> core.ads:19:13
+
+ info: postcondition proved
+--> core.ads:21:08
+
+ info: implicit aspect Always_Terminates on "Same_Id" has been proved, subprogram will terminate
+--> core.ads:25:13
+
+ info: postcondition proved
+--> core.ads:26:19
+
+ warning: subprogram "Same_Id_Equivalence" has no effect
+--> core.ads:28:14
+   28 |       procedure Same_Id_Equivalence (A, B, C : Integer)
+      |                 ^~~~~~~~~~~~~~~~~~~
+
+ info: postcondition proved
+--> core.ads:30:08
+
+ info: implicit aspect Always_Terminates on "Resolve_Pin" has been proved, subprogram will terminate
+--> core.ads:38:13
+
+ info: postcondition proved
+--> core.ads:39:19
+
+ warning: subprogram "Resolve_Pin_Deterministic" has no effect
+--> core.ads:41:14
+   41 |       procedure Resolve_Pin_Deterministic (P1, P2 : Pin)
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~
+
+ info: postcondition proved
+--> core.ads:43:08
+
+ info: implicit aspect Always_Terminates on "Compliant" has been proved, subprogram will terminate
+--> core.ads:54:13
+
+ info: postcondition proved
+--> core.ads:56:08
+
+ warning: subprogram "Sophaxis_Rule" has no effect
+--> core.ads:61:14
+   61 |       procedure Sophaxis_Rule (R : Sophaxis_Record)
+      |                 ^~~~~~~~~~~~~
+
+ info: postcondition proved
+--> core.ads:63:08
+
+ info: implicit aspect Always_Terminates on "Ledger_Ok" has been proved, subprogram will terminate
+--> core.ads:74:13
+
+ info: postcondition proved
+--> core.ads:76:08
+
+ warning: subprogram "Ledger_Rule" has no effect
+--> core.ads:79:14
+   79 |       procedure Ledger_Rule (E : Ledger_Entry)
+      |                 ^~~~~~~~~~~
+
+ info: postcondition proved
+--> core.ads:81:08
+Success: all checks proved (16 checks).
+Summary logged in spark/obj/gnatprove/gnatprove.out
