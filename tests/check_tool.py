@@ -984,31 +984,28 @@ _PAPER_TRAILERS = (_kept_trailers or []) + ["Someone Else"]
 _hist_break_ok = bool(_kept_trailers) and bool(paper_problems(_paper, _submit, _readme, _bib))
 _PAPER_TRAILERS = _kept_trailers
 _gate_break_ok = sum(1 for b in _gate_breaks if b != _submit and gate_problems(b))
-# 2026-11-12（三度目の見落とし）。所属は著者の在籍先として ZEN University, Japan の一つだけを書く。
-# JOSS の論文の手引きは、著者とその所属の一覧を求める。所属を書くと、道具が大学の仕事か、
-# 大学が認めたものと読まれうる。本文に、大学の仕事ではなく、大学が認めてもいないと一文で書く。
-# 肩書きは書かない。壊した写しで落ちることも、ここで見る。
-_AFFIL = "affiliations:\n  - name: ZEN University, Japan\n    index: 1\n"
-_NOT_UNIV = "`errata-check` is not a project of ZEN University, and the university does not endorse it."
+# 2026-11-12（三度目の見落とし）に、所属を著者の在籍先の ZEN University, Japan の一つにし、本文で大学の仕事ではないと断っていた。
+# 2026-12-17 に利用者が求め、所属を Independent Researcher, Japan の一つにした。大学の名は、所属にも本文にも書かない
+# （決めごと 19：書く必要の無い第三者の名は省く）。肩書きは書かない。壊した写しで落ちることも、ここで見る。
+_AFFIL = "affiliations:\n  - name: Independent Researcher, Japan\n    index: 1\n"
 
 
 def _affil_ok(paper):
     head = re.match(r"^---\n(.*?)\n---\n", paper, re.S)
-    body = re.sub(r"<!--.*?-->", "", paper[head.end():] if head else "", flags=re.S)
     return (head is not None and _AFFIL in paper
             and len(re.findall(r"^  - name:", head.group(1), re.M)) == 2
-            and _NOT_UNIV in " ".join(body.split()))
+            and not re.search(r"ZEN|[Uu]niversity", paper))
 
 
 _affil_breaks = [
-    _paper.replace("`errata-check` is not a project", "`errata-check` is a project"),
-    _paper.replace("the university does\nnot endorse it.", "the university endorses it."),
-    _paper.replace("  - name: ZEN University, Japan\n", "  - name: ZEN University, Japan\n    index: 1\n  - name: Independent\n"),
+    _paper.replace("  - name: Independent Researcher, Japan\n", "  - name: ZEN University, Japan\n"),
+    _paper.replace("  - name: Independent Researcher, Japan\n", "  - name: Independent Researcher, Japan\n    index: 1\n  - name: Independent\n"),
     _paper.replace(_AFFIL, ""),
+    _paper.replace("# Acknowledgements\n", "# Acknowledgements\n\n`errata-check` is not a project of ZEN University.\n"),
 ]
 _words = len(re.sub(r"<!--.*?-->", "", re.sub(r"^---\n.*?\n---\n", "", _paper, flags=re.S), flags=re.S).split())
 check(".zenodo.json の表題が paper.md と揃い、SUBMIT.md の点検表が済みとした節と語数を paper.md が満たし、"
-      "所属は ZEN University, Japan の一つだけで、本文が大学の仕事ではなく大学が認めてもいないと書き、"
+      "所属は Independent Researcher, Japan の一つだけで、稿のどこにも大学の名が無く、"
       "表題に逆引用符が無く、AI usage disclosure が履歴に出てくるモデルをすべて名指しし、本文の数が README と合い、"
       "SUBMIT.md の関門の数が git と合う（壊した写しでは落ちる）",
       _zenodo["title"].startswith(_paper_title) and not _PP and not _GP

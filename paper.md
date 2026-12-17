@@ -12,7 +12,7 @@ authors:
     orcid: 0009-0000-1406-0547
     affiliation: 1
 affiliations:
-  - name: ZEN University, Japan
+  - name: Independent Researcher, Japan
     index: 1
 date: 23 November 2026
 bibliography: paper.bib
@@ -208,7 +208,5 @@ all submitted material.
 
 No financial support was received for this work, and no sponsor had any
 involvement in it. The author declares no conflicts of interest.
-`errata-check` is not a project of ZEN University, and the university does
-not endorse it.
 
 # References
