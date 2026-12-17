@@ -8,7 +8,8 @@ premises, counter-models, and numerical/specification consistency. This is
 not proof that the papers' claims themselves are true, not peer review, and
 not proof that the real software implementations are correct.
 Frama-C/WP proved 47 of 49 goals; 2 goals remained Unknown.
-KLEE is symbolic execution and Hypothesis is property-based testing; neither
-is deductive proof. CBMC is bounded model checking.
+KLEE is symbolic execution; it is not deductive proof. CBMC is bounded model checking.
 
-Tools in this copy: fstar, spark, cbmc, klee, frama-c, dafny, smt, property.
+Tools in this copy: fstar, spark, cbmc, klee, frama-c, dafny, smt.
+
+The SMT and property-based Python checkers are not included in this copy because they require external packages (z3, cvc5, hypothesis) that this repository does not declare; core.smt2 is included.
