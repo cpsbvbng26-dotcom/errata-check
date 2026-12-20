@@ -25,5 +25,5 @@
 - Scope note: KLEE is symbolic execution, not a deductive prover; each
   assertion is discharged by its constraint solver (STP/MiniSat) for
   all symbolic values satisfying the assumptions on the explored
-  paths. Citation array bounded to 8 entries; pins restricted to
+  paths. Citation array bounded to a fixed length; pins restricted to
   0..100000.

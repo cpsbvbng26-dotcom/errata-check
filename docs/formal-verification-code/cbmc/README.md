@@ -22,8 +22,8 @@
      DOI => not compliant,
   5. self-correction ledger: standing => refutation procedure, and the
      contrapositive.
-- Scope note: bounded model checking. The citation array is bounded to
-  8 entries and loops are unwound 10 times with unwinding assertions, so
+- Scope note: bounded model checking. The citation array has a fixed
+  bound and loops are unwound to it with unwinding assertions, so
   the loop bound is exact for this model; pins are restricted to
   0..100000 so `pin * 7919 + 13` stays inside `int`. Identifiers and the
   record/ledger fields are fully symbolic within those bounds.
