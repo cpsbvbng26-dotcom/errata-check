@@ -25,7 +25,7 @@
   Alt-Ergo (2.4.3 and 2.6.5) and Z3 5.4.1, despite a ghost witness
   variable and helper lemmas (the lemmas themselves were proved).
   So item 1 is **not** fully proved by Frama-C/WP here; all other
-  items are. Eva (`eva_main.c`, output `frama-eva-output.txt`)
+  items are. Eva (`eva_main.c`, output `frama-eva-output.log`)
   validated 18 of 46 properties and left the rest unknown, as
   expected from its non-relational domains.
 - Verification items: 49 WP goals (contracts, loop invariants,

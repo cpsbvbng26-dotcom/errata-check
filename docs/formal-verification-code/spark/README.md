@@ -11,17 +11,17 @@
   under `.tools/`. Alire itself: 2.1.1 official binary.
 - Run: `./run.sh` (sets `TMPDIR` under `.tools/` because the system
   `/tmp` is a small tmpfs).
-- Result (2026-12-17): `Success: all checks proved (16 checks)` at
-  `--level=2 --report=all`. Full output in `gnatprove-output.txt`.
+- Result (2026-12-17): all checks proved at
+  `--level=2 --report=all`. Full output in `gnatprove-output.log`.
   The four lemma procedures emit "subprogram has no effect" warnings,
   which is expected: they exist only to carry the postcondition.
-- Verification items: 16 checks (postconditions, loop invariant
-  initialization/preservation, termination) covering
-  1. errata warning <=> absent citation (8-entry array, loop invariant),
+- Verification items: postconditions, loop invariant
+  initialization/preservation and termination, covering
+  1. errata warning <=> absent citation (fixed-length array, loop invariant),
   2. identifier sameness equivalence,
   3. pin-resolution determinism,
   4. Sophaxis rule (published + compliant => DOI + ORCID + moderation,
      manuscript not retained),
   5. self-correction ledger (standing => refutation procedure).
-- Scope note: citation array is fixed at 8 entries; pins are
+- Scope note: citation array has a fixed length; pins are
   0..100000 so `pin * 7919 + 13` stays inside `Integer`.
