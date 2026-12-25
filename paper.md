@@ -193,8 +193,10 @@ produced by executing the code.
 <!-- The paragraph below is the author's own affirmation, which the JOSS policy
 requires ("Human verification confirmation"). Claude Code drafted its wording and
 cannot sign it on the author's behalf. Every commit that has changed this file
-carries a Claude Co-Authored-By trailer, so the history holds no record of the
-author's signature. -->
+carries a Claude Co-Authored-By trailer, except one commit (507374e, 18 December
+2026) that changed only the affiliation line and was made from the author's
+account without a trailer. The history holds no record of the author's
+signature. -->
 
 **Confirmation of review.** The author reviewed, edited and validated all
 LLM-assisted output, and made the core design decisions: the framing that the
