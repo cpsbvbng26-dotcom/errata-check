@@ -786,11 +786,21 @@ _MODELS = trailer_models()
 
 
 def paper_trailers():
-    """paper.md を変えたコミットごとの Co-Authored-By（; で区切る）。履歴が読めなければ None。"""
-    out = _git("log", "--format=%x1e%(trailers:key=Co-Authored-By,valueonly,separator=;)", "--", "paper.md")
+    """paper.md を変えたコミットごとの (hash, Co-Authored-By を ; で区切ったもの)。履歴が読めなければ None。"""
+    out = _git("log", "--format=%x1e%H%x1f%(trailers:key=Co-Authored-By,valueonly,separator=;)", "--", "paper.md")
     if out is None:
         return None
-    return [x.strip() for x in out.split("\x1e")[1:]]
+    # \x1f は str.strip() が空白として削るので、先に分けてから両側を削る。
+    rows = []
+    for x in out.split("\x1e")[1:]:
+        h, _, tr = x.partition("\x1f")
+        rows.append((h.strip(), tr.strip()))
+    return rows
+
+
+# 2026-12-18 に、所属の一行だけを替えたコミットが、Claude の Co-Authored-By を持たずに入った（利用者のアカウントから）。
+# 公開済みの履歴は書き換えないので、この一件だけを名指す。paper.md の注釈も、この一件を除くと書く。新しい一件は落ちる。
+_PAPER_TRAILER_EXCEPTIONS = {"507374ea119aa8e58870530705f8ec6084de0988"}
 
 
 _PAPER_TRAILERS = paper_trailers()
@@ -871,7 +881,9 @@ def paper_problems(paper, submit, readme, bib):
     if note is None or "cannot sign it on the author's behalf" not in " ".join(note.group(1).split()):
         p.append("Confirmation of review の段の前に、著者自身の言明であるという注釈が無い")
     elif _PAPER_TRAILERS is None or not _PAPER_TRAILERS \
-            or not all(any(t.strip().startswith("Claude") for t in tr.split(";")) for tr in _PAPER_TRAILERS):
+            or not all(h in _PAPER_TRAILER_EXCEPTIONS or any(t.strip().startswith("Claude") for t in tr.split(";"))
+                       for h, tr in _PAPER_TRAILERS) \
+            or "except one commit (507374e, 18 December 2026)" not in " ".join(note.group(1).split()):
         p.append("注釈は paper.md を変えたコミットがどれも Claude を共著者に持つと書くが、履歴は %s" % (
             "読めない" if _PAPER_TRAILERS is None else "そうでない"))
     return p
@@ -980,7 +992,7 @@ _paper_break_ok = sum(1 for b, bb in _paper_breaks
                       if (b, bb) != (_paper, _bib) and paper_problems(b, _submit, _readme, bb))
 # 履歴の側を壊す。paper.md を変えたコミットに、Claude を共著者に持たないものが一つ混じった形を渡す。
 _kept_trailers = _PAPER_TRAILERS
-_PAPER_TRAILERS = (_kept_trailers or []) + ["Someone Else"]
+_PAPER_TRAILERS = (_kept_trailers or []) + [("f" * 40, "Someone Else")]
 _hist_break_ok = bool(_kept_trailers) and bool(paper_problems(_paper, _submit, _readme, _bib))
 _PAPER_TRAILERS = _kept_trailers
 _gate_break_ok = sum(1 for b in _gate_breaks if b != _submit and gate_problems(b))
